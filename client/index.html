@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qwixx Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── LOBBY ──────────────────────────────────────────────────────────── -->
+  <div id="lobby">
+    <div class="lobby-card">
+      <h1 class="logo">QWIXX</h1>
+      <p class="lobby-sub">Multiplayer Online</p>
+      <input id="nameInput" type="text" placeholder="Il tuo nome" maxlength="16" />
+      <button id="joinBtn">ENTRA IN PARTITA</button>
+      <p id="lobbyMsg" class="lobby-msg"></p>
+    </div>
+  </div>
+
+  <!-- ── GAME ───────────────────────────────────────────────────────────── -->
+  <div id="game" class="hidden">
+
+    <!-- Header -->
+    <header class="game-header">
+      <span class="logo-small">QWIXX</span>
+      <div id="turnBanner" class="turn-banner">In attesa...</div>
+      <div id="timerBar" class="timer-bar hidden">
+        <div id="timerFill" class="timer-fill"></div>
+      </div>
+    </header>
+
+    <!-- Log messaggi -->
+    <div id="messageLog" class="message-log"></div>
+
+    <!-- Area dadi -->
+    <section class="dice-section">
+      <div class="dice-group">
+        <div class="die white" id="die-w1">?</div>
+        <div class="die white" id="die-w2">?</div>
+        <div class="die red"   id="die-r">?</div>
+        <div class="die yellow" id="die-y">?</div>
+        <div class="die green" id="die-g">?</div>
+        <div class="die blue"  id="die-b">?</div>
+      </div>
+      <button id="rollBtn" class="btn-roll hidden">🎲 LANCIA I DADI</button>
+    </section>
+
+    <!-- Board principale (mio) -->
+    <section class="boards-section">
+      <div id="myBoard" class="board-wrapper">
+        <div class="board-label">Il tuo tabellone</div>
+        <div class="board">
+          <div class="row row-red"    id="row-red-mine"></div>
+          <div class="row row-yellow" id="row-yellow-mine"></div>
+          <div class="row row-green"  id="row-green-mine"></div>
+          <div class="row row-blue"   id="row-blue-mine"></div>
+          <div class="penalties-row"  id="penalties-mine"></div>
+        </div>
+      </div>
+
+      <!-- Board avversario (solo visualizzazione) -->
+      <div id="oppBoard" class="board-wrapper opponent">
+        <div class="board-label opponent-label">Avversario</div>
+        <div class="board board-small">
+          <div class="row row-red"    id="row-red-opp"></div>
+          <div class="row row-yellow" id="row-yellow-opp"></div>
+          <div class="row row-green"  id="row-green-opp"></div>
+          <div class="row row-blue"   id="row-blue-opp"></div>
+          <div class="penalties-row"  id="penalties-opp"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Azioni -->
+    <div class="action-bar">
+      <button id="passBtn" class="btn-pass hidden">PASSA (penalità se attivo)</button>
+    </div>
+
+    <!-- Punteggi live -->
+    <div class="scores-bar" id="scoresBar"></div>
+
+  </div>
+
+  <!-- ── GAME OVER ───────────────────────────────────────────────────────── -->
+  <div id="gameOver" class="hidden">
+    <div class="gameover-card">
+      <h2>PARTITA FINITA</h2>
+      <div id="finalScores" class="final-scores"></div>
+      <button id="resetBtn">NUOVA PARTITA</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
